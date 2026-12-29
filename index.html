@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAS Little Learners · Portfolio · Nevine Asfour</title>
+<style>
+  :root{--navy:#13294B;--teal:#0E7490;--gold:#FBBF24;--ink:#1d2a40;--muted:#5b6880;--bg:#f5f8fb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--teal)}
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#13294B 0%,#0E7490 62%,#159a9c 100%);color:#fff;padding:90px 7vw 110px}
+  .hero:before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:#FBBF24;opacity:.14;right:-180px;top:-240px}
+  .hero:after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:#EC4899;opacity:.12;left:-160px;bottom:-260px}
+  .hero-in{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:flex;gap:44px;align-items:center}
+  .badge{flex:none;width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+  .badge img{width:122px}
+  .kicker{font-size:15px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-size:clamp(38px,5vw,64px);font-weight:800;line-height:1.05;margin:10px 0 14px;letter-spacing:-.5px}
+  .hero p.lead{font-size:clamp(18px,1.8vw,23px);font-weight:300;color:#dff3f6;max-width:760px}
+  .who{margin-top:26px;font-size:17px;color:#fff}
+  .who span{display:block;color:#bfe3ea;font-size:15px}
+  /* key numbers */
+  .numbers{max-width:1200px;margin:-56px auto 0;position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0 4vw}
+  .num{background:#fff;border-radius:20px;padding:26px 24px;box-shadow:0 18px 44px rgba(19,41,75,.12)}
+  .num b{display:block;font-size:42px;font-weight:800;color:var(--navy);line-height:1.1}
+  .num span{color:var(--muted);font-size:15px}
+  .num i{display:block;height:6px;border-radius:3px;margin-top:16px}
+  /* intro */
+  .intro{max-width:900px;margin:70px auto 10px;padding:0 6vw;text-align:center}
+  .intro h2{font-size:34px;color:var(--navy);margin-bottom:14px}
+  .intro p{font-size:19px;color:var(--muted)}
+  /* sections */
+  .item{max-width:1240px;margin:70px auto;padding:0 4vw;display:grid;grid-template-columns:1.25fr 1fr;gap:54px;align-items:center}
+  .item.flip{grid-template-columns:1fr 1.25fr}
+  .item.flip .media{order:2}
+  .media{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(19,41,75,.2),0 0 0 1px rgba(19,41,75,.05)}
+  .media .bar{height:34px;background:#eef2f7;display:flex;align-items:center;gap:7px;padding:0 14px;font-size:13px;color:#6b7789;font-weight:600}
+  .media .bar i{width:11px;height:11px;border-radius:50%}
+  .media video{display:block;width:100%;aspect-ratio:16/9;background:#0d1b33}
+  .step{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+  .step em{font-style:normal;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;letter-spacing:0;font-size:16px}
+  .text h3{font-size:36px;line-height:1.15;color:var(--navy);margin:12px 0 6px;letter-spacing:-.3px}
+  .tag{font-size:19px;color:var(--teal);font-weight:600;margin-bottom:16px}
+  .text p{font-size:17px;color:var(--muted);margin-bottom:16px}
+  .text ul{list-style:none;margin:6px 0 18px}
+  .text li{position:relative;padding-left:30px;margin:9px 0;font-size:16.5px}
+  .text li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:5px;background:var(--c)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px;background:#fff;border:1px solid #dbe4ee;color:var(--navy)}
+  .meta{font-size:14px;color:#8a96a8;margin-top:14px}
+  /* closing */
+  .values{max-width:1200px;margin:90px auto 0;padding:0 4vw;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .val{background:#fff;border-radius:20px;padding:30px 28px;border-top:7px solid;box-shadow:0 16px 40px rgba(19,41,75,.1)}
+  .val b{display:block;font-size:21px;color:var(--navy);margin-bottom:8px}
+  .val p{color:var(--muted);font-size:16px}
+  footer{margin-top:90px;background:var(--navy);color:#c9d6e6;text-align:center;padding:46px 6vw}
+  footer b{color:#fff;font-size:19px}
+  footer .sm{font-size:14px;margin-top:8px;color:#93a7c0}
+  @media (max-width:900px){.item,.item.flip{grid-template-columns:1fr}.item.flip .media{order:0}.numbers,.values{grid-template-columns:1fr 1fr}.hero-in{flex-direction:column;align-items:flex-start}}
+  @media print{.hero{padding:50px 6vw 80px}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="badge"><img src="assets/ras_logo.png" alt="Riada American School logo"></div>
+    <div>
+      <div class="kicker">Portfolio · Riada American School · RAS Hub</div>
+      <h1>RAS Little Learners</h1>
+      <p class="lead">A complete digital system for early learning: lesson planning, assessment, observation and live dashboards for the K and Pre-K teams, all in one place.</p>
+      <div class="who">Designed and developed by Nevine Asfour<span>Digital Systems &amp; EduTech Manager · Riada American School · 2026–2027</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="numbers">
+  <div class="num"><b>4</b><span>K and Pre-K classes on one platform</span><i style="background:#0E7490"></i></div>
+  <div class="num"><b>33</b><span>teaching weeks on the official calendar</span><i style="background:#6366F1"></i></div>
+  <div class="num"><b>400+</b><span>lesson plans this school year</span><i style="background:#EC4899"></i></div>
+  <div class="num"><b>560</b><span>K lesson plans from past years, digitised</span><i style="background:#F59E0B"></i></div>
+</section>
+
+<section class="intro">
+  <h2>From paper folders to one living system</h2>
+  <p>RAS Little Learners brings everything an early-years team does into the school's own system, RAS Hub. Teachers plan faster with AI support, children's growth is recorded month by month, professional practice is observed and discussed, and leaders see it all on live dashboards. Each part is shown below in a short video.</p>
+</section>
+
+<!-- 1 -->
+<section class="item">
+  <div class="media">
+    <div class="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; Video 1 · Overview</div>
+    <video controls preload="metadata" poster="assets/cover_1.jpg" src="videos/video1.mp4"></video>
+  </div>
+  <div class="text" style="--c:#0E7490">
+    <div class="step"><em style="background:#0E7490">1</em>Overview</div>
+    <h3>Every lesson. Every child. One place.</h3>
+    <div class="tag">Planning with purpose. Growing with evidence.</div>
+    <p>A tour of the whole module: one cheerful home screen gives the K and Pre-K teams everything they need, from the year map and lesson plans to assessments, meetings, art, P.E. and dashboards.</p>
+    <ul>
+      <li>Built inside RAS Hub, the school's own management system</li>
+      <li>Year map that follows the official school calendar</li>
+      <li>Standards-based: Common Core, NGSS, C3, CASEL (K) and Head Start ELOF (Pre-K)</li>
+      <li>Private by design: each person sees only what their role needs</li>
+    </ul>
+    <div class="chips"><span>Digital transformation</span><span>Early years</span><span>Standards alignment</span></div>
+    <div class="meta">Length about 2 min 50 s</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="item flip">
+  <div class="media">
+    <div class="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; Video 2 · Lesson Planning</div>
+    <video controls preload="metadata" poster="assets/cover_2.jpg" src="videos/video2.mp4"></video>
+  </div>
+  <div class="text" style="--c:#6366F1">
+    <div class="step"><em style="background:#6366F1">2</em>Lesson Planning</div>
+    <h3>Lesson planning, reimagined</h3>
+    <div class="tag">Less paperwork. More teaching.</div>
+    <p>From the year map to a ready lesson in minutes. Artificial intelligence drafts a complete, standards-linked plan; the teacher reviews it, shapes it and makes it their own.</p>
+    <ul>
+      <li>Quarter → week → day, on the real school calendar</li>
+      <li>One complete structure: objective, success criteria, vocabulary, instruction, practice, differentiation, assessment, closure, timings and reflection</li>
+      <li>Standards Year Map: nothing missed, nothing repeated</li>
+      <li>Past years, Art planner and 48 P.E. plans built on 24 games</li>
+    </ul>
+    <div class="chips"><span>AI in education</span><span>Curriculum planning</span><span>Teacher workload</span></div>
+    <div class="meta">Length about 2 min 7 s</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="item">
+  <div class="media">
+    <div class="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; Video 3 · Assessment &amp; Observation</div>
+    <video controls preload="metadata" poster="assets/cover_3.jpg" src="videos/video3.mp4"></video>
+  </div>
+  <div class="text" style="--c:#EC4899">
+    <div class="step"><em style="background:#EC4899">3</em>Assessment &amp; Observation</div>
+    <h3>Evidence of growth</h3>
+    <div class="tag">Every child seen. Every teacher supported.</div>
+    <p>Monthly formative assessment shows how every child is growing, while peer observations, weekly meetings and the head of department's minutes build a culture of professional growth.</p>
+    <ul>
+      <li>15 skills in 5 learning areas on one clear scale: Consistently · Usually · Sometimes · Not yet</li>
+      <li>Peer observation form with head of department feedback and signatures</li>
+      <li>Weekly team meetings and a full year of HOD minutes, including scanned forms</li>
+      <li>A weekly cycle of quality: plan, teach, assess, observe, improve</li>
+    </ul>
+    <div class="chips"><span>Formative assessment</span><span>Professional growth</span><span>Quality assurance</span></div>
+    <div class="meta">Length about 1 min 53 s</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="item flip">
+  <div class="media">
+    <div class="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; Video 4 · Live Dashboards</div>
+    <video controls preload="metadata" poster="assets/cover_4.jpg" src="videos/video4.mp4"></video>
+  </div>
+  <div class="text" style="--c:#F59E0B">
+    <div class="step"><em style="background:#F59E0B">4</em>Live Dashboards</div>
+    <h3>From data to decisions</h3>
+    <div class="tag">Clear data. Confident decisions.</div>
+    <p>Four live dashboards turn what teachers already enter into clear pictures for leaders and teachers, refreshed automatically every ten minutes, with no extra work.</p>
+    <ul>
+      <li>HOD Dashboard: the whole early-years picture on one screen</li>
+      <li>My Class: each teacher's own plans and progress</li>
+      <li>Child Dashboard: one child's full story: attendance, wellbeing and skills</li>
+      <li>Teacher Dashboard: arrival, meetings, observations and class work, for leaders only</li>
+    </ul>
+    <div class="chips"><span>Data-driven leadership</span><span>Data visualisation</span><span>Privacy</span></div>
+    <div class="meta">Length about 2 min 14 s · dashboard scenes use demo data</div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="val" style="border-color:#0E7490"><b>One source of truth</b><p>Plans, assessments, observations and meetings live in one system, not in scattered files.</p></div>
+  <div class="val" style="border-color:#6366F1"><b>Teachers first</b><p>AI drafts save time; teachers keep full professional control of every plan.</p></div>
+  <div class="val" style="border-color:#F59E0B"><b>Private by design</b><p>Role-based access keeps children's information protected inside the school's own system.</p></div>
+</section>
+
+<footer>
+  <b>Nevine Asfour</b>
+  <div>Digital Systems &amp; EduTech Manager · Riada American School</div>
+  <div class="sm">RAS Little Learners is part of RAS Hub. Dashboard scenes use made-up names; children's personal details are never shown.</div>
+</footer>
+
+</body>
+</html>
